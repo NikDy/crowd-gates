@@ -5,6 +5,10 @@ using UnityEngine;
 
 namespace CrowdGates.Track
 {
+    /// <summary>
+    /// Finish-line battle: both crowds close in and trade equal casualties
+    /// until one side is gone. Outcome is purely count-driven.
+    /// </summary>
     public sealed class FinishBattle : MonoBehaviour
     {
         private const float ContactTolerance = 0.05f;
@@ -22,6 +26,12 @@ namespace CrowdGates.Track
 
         public event Action<bool> Finished;
 
+        /// <summary>Casualties per side per exchange; at least one so fights always terminate.</summary>
+        public static int CasualtiesPerExchange(int playerCount, int enemyCount, int exchanges)
+        {
+            return Mathf.Max(1, Mathf.Min(playerCount, enemyCount) / Mathf.Max(1, exchanges));
+        }
+
         private void Update()
         {
             if (isEngaged || !runner.IsRunning)
@@ -37,7 +47,7 @@ namespace CrowdGates.Track
             runner.Stop();
             enemies.SetRunning(true);
 
-            var casualtiesPerExchange = Mathf.Max(1, Mathf.Min(player.Count, enemies.Count) / exchangesForWholeFight);
+            var casualtiesPerExchange = CasualtiesPerExchange(player.Count, enemies.Count, exchangesForWholeFight);
             var untilExchange = 0f;
 
             while (player.Count > 0 && enemies.Count > 0)

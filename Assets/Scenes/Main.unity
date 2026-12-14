@@ -15,11 +15,11 @@ RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
   m_Fog: 0
-  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  m_FogMode: 3
+  m_FogColor: {r: 0.56078434, g: 0.827451, b: 1, a: 1}
+  m_FogMode: 1
   m_FogDensity: 0.01
-  m_LinearFogStart: 0
-  m_LinearFogEnd: 300
+  m_LinearFogStart: 45
+  m_LinearFogEnd: 130
   m_AmbientSkyColor: {r: 0.45, g: 0.48, b: 0.55, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
@@ -1500,6 +1500,7 @@ GameObject:
   - component: {fileID: 750810437}
   - component: {fileID: 750810439}
   - component: {fileID: 750810438}
+  - component: {fileID: 750810440}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1591,6 +1592,31 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &750810440
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750810436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45d8b273a61e2bd45892f43295dc0717, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CrowdGates::CrowdGates.View.CameraFeel
+  runner: {fileID: 1819449047}
+  rows:
+  - {fileID: 361803598}
+  - {fileID: 1085764478}
+  - {fileID: 1720249155}
+  saw: {fileID: 756699443}
+  rollPerVelocity: 0.5
+  maxRoll: 5
+  rollSharpness: 6
+  fovKick: 4
+  fovDecay: 6
+  shakeAmplitude: 0.7
+  shakeDecay: 7
 --- !u!1 &756699441
 GameObject:
   m_ObjectHideFlags: 0
@@ -2459,11 +2485,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   title: {fileID: 1348276091}
+  panel: {fileID: 869346037}
   installButton: {fileID: 1835506510}
   backgroundButton: {fileID: 1648181768}
   victoryTitle: VICTORY!
   defeatTitle: SO CLOSE!
   fadeDuration: 0.35
+  scaleDuration: 0.3
 --- !u!225 &875583902
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2777,8 +2805,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 1
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 0.95
+  m_Color: {r: 1, g: 0.97, b: 0.9, a: 1}
+  m_Intensity: 1.15
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2984,6 +3012,92 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &973831693
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 973831696}
+  - component: {fileID: 973831695}
+  - component: {fileID: 973831694}
+  m_Layer: 0
+  m_Name: Gate Ring
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!23 &973831694
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973831693}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 637981c0dd665dc49bb5b8536de97be2, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &973831695
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973831693}
+  m_Mesh: {fileID: 4300000, guid: 222e8913632b67f418861b691bca706a, type: 2}
+--- !u!4 &973831696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 973831693}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1027152695
 GameObject:
   m_ObjectHideFlags: 0
@@ -3277,6 +3391,7 @@ GameObject:
   - component: {fileID: 1341581428}
   - component: {fileID: 1341581427}
   - component: {fileID: 1341581426}
+  - component: {fileID: 1341581429}
   m_Layer: 0
   m_Name: Player Counter
   m_TagString: Untagged
@@ -3343,6 +3458,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1341581429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341581425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bbfe7b0ce2f8fd42abd28dc92678e9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CrowdGates::CrowdGates.View.CounterPop
+  crowd: {fileID: 1819449046}
+  label: {fileID: 928469493}
+  punchScale: 1.3
+  punchDuration: 0.25
+  gainColor: {r: 0.35, g: 0.9, b: 0.5, a: 1}
+  lossColor: {r: 1, g: 0.4, b: 0.4, a: 1}
+  baseColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &1348276089
 GameObject:
   m_ObjectHideFlags: 0
@@ -3576,6 +3710,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1391728954}
   - component: {fileID: 1391728953}
+  - component: {fileID: 1391728955}
   m_Layer: 0
   m_Name: Playable
   m_TagString: Untagged
@@ -3618,6 +3753,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1391728955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1391728952}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da52856161c8d646a72bee16518ff60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CrowdGates::CrowdGates.View.GateBurst
+  rows:
+  - {fileID: 361803598}
+  - {fileID: 1085764478}
+  - {fileID: 1720249155}
+  ring: {fileID: 973831696}
+  ringRenderer: {fileID: 973831694}
+  helpfulRingMaterial: {fileID: 2100000, guid: 637981c0dd665dc49bb5b8536de97be2, type: 2}
+  harmfulRingMaterial: {fileID: 2100000, guid: 2f027879fa869c940b75ab6ec8852050, type: 2}
+  shardPrefab: {fileID: 1016845959241402909, guid: a988ecd7161383b4899a9e000125b34a, type: 3}
+  helpfulMaterial: {fileID: 2100000, guid: d11f3fff78eeffe49ad4441a37489c27, type: 2}
+  harmfulMaterial: {fileID: 2100000, guid: 3c5b347f05c5f1741a3656c2d057d20d, type: 2}
+  shardCount: 10
+  shardSize: 0.18
+  shardSpeed: 6
+  shardLife: 0.45
+  ringLife: 0.35
+  ringRadius: 2.4
 --- !u!1 &1402304914
 GameObject:
   m_ObjectHideFlags: 0
@@ -4582,6 +4746,7 @@ MonoBehaviour:
   trackHalfWidth: 3.6
   steeringRange: 9
   steeringSharpness: 14
+  velocitySharpness: 10
 --- !u!4 &1819449048
 Transform:
   m_ObjectHideFlags: 0
@@ -5550,3 +5715,4 @@ SceneRoots:
   - {fileID: 1391728954}
   - {fileID: 1243013429}
   - {fileID: 55081478}
+  - {fileID: 973831696}

@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using CrowdGates.Crowds;
 using UnityEngine;
 
 namespace CrowdGates.Track
 {
+    /// <summary>Sweeping saw obstacle; kills crowd units inside its reach.</summary>
     public sealed class Saw : MonoBehaviour
     {
         [SerializeField] private Crowd crowd;
@@ -15,6 +17,9 @@ namespace CrowdGates.Track
 
         private readonly List<CrowdUnit> victims = new List<CrowdUnit>();
         private Vector3 origin;
+
+        /// <summary>Fires with the number of units killed this frame.</summary>
+        public event Action<int> Killed;
 
         private void Awake() => origin = transform.position;
 
@@ -37,8 +42,13 @@ namespace CrowdGates.Track
                     victims.Add(unit);
             }
 
+            if (victims.Count == 0)
+                return;
+
             foreach (var victim in victims)
                 crowd.Kill(victim);
+
+            Killed?.Invoke(victims.Count);
         }
     }
 }

@@ -8,8 +8,19 @@ using UnityEngine.UI;
 
 namespace CrowdGates.Playable
 {
+    /// <summary>
+    /// Playable lifecycle: tutorial → run → end card.
+    /// Owns subscriptions and the single transition guard for game over.
+    /// </summary>
     public sealed class PlayableFlow : MonoBehaviour
     {
+        private enum State
+        {
+            Tutorial,
+            Running,
+            Over
+        }
+
         [SerializeField] private SwipeInput input;
         [SerializeField] private CrowdRunner runner;
         [SerializeField] private Crowd player;
@@ -19,7 +30,7 @@ namespace CrowdGates.Playable
         [SerializeField] private EndCardView endCard;
         [SerializeField] private float endCardDelay = 1f;
 
-        private bool isOver;
+        private State state = State.Tutorial;
 
         private void Start()
         {
@@ -31,15 +42,28 @@ namespace CrowdGates.Playable
             tutorialHand.Show();
         }
 
+        private void OnDestroy()
+        {
+            input.FirstTouch -= StartRun;
+            player.CountChanged -= OnPlayerCountChanged;
+            battle.Finished -= Finish;
+            installButton.onClick.RemoveListener(LunaPlayable.InstallGame);
+            endCard.InstallClicked -= LunaPlayable.InstallGame;
+        }
+
         private void StartRun()
         {
+            if (state != State.Tutorial)
+                return;
+
+            state = State.Running;
             tutorialHand.Hide();
             runner.Run();
         }
 
         private void OnPlayerCountChanged(int count)
         {
-            if (count > 0 || !runner.IsRunning)
+            if (count > 0 || state != State.Running)
                 return;
 
             runner.Stop();
@@ -48,10 +72,10 @@ namespace CrowdGates.Playable
 
         private void Finish(bool isVictory)
         {
-            if (isOver)
+            if (state == State.Over)
                 return;
 
-            isOver = true;
+            state = State.Over;
             StartCoroutine(ShowEndCard(isVictory));
         }
 

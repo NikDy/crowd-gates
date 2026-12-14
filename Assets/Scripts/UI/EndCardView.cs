@@ -6,15 +6,23 @@ using UnityEngine.UI;
 
 namespace CrowdGates.UI
 {
+    /// <summary>
+    /// End card overlay: fade plus an overshoot scale-in of the panel,
+    /// any tap installs the full game.
+    /// </summary>
     [RequireComponent(typeof(CanvasGroup))]
     public sealed class EndCardView : MonoBehaviour
     {
+        private const float Overshoot = 1.70158f;
+
         [SerializeField] private TMP_Text title;
+        [SerializeField] private RectTransform panel;
         [SerializeField] private Button installButton;
         [SerializeField] private Button backgroundButton;
         [SerializeField] private string victoryTitle = "VICTORY!";
         [SerializeField] private string defeatTitle = "SO CLOSE!";
         [SerializeField] private float fadeDuration = 0.35f;
+        [SerializeField] private float scaleDuration = 0.3f;
 
         private CanvasGroup group;
 
@@ -33,6 +41,7 @@ namespace CrowdGates.UI
             title.text = isVictory ? victoryTitle : defeatTitle;
             SetVisible(true);
             StartCoroutine(FadeIn());
+            StartCoroutine(ScaleIn());
         }
 
         private void OnInstallClicked() => InstallClicked?.Invoke();
@@ -53,6 +62,23 @@ namespace CrowdGates.UI
             }
 
             group.alpha = 1f;
+        }
+
+        private IEnumerator ScaleIn()
+        {
+            for (var time = 0f; time < scaleDuration; time += Time.deltaTime)
+            {
+                panel.localScale = Vector3.one * EaseOutBack(time / scaleDuration);
+                yield return null;
+            }
+
+            panel.localScale = Vector3.one;
+        }
+
+        private static float EaseOutBack(float t)
+        {
+            var shifted = t - 1f;
+            return 1f + (Overshoot + 1f) * shifted * shifted * shifted + Overshoot * shifted * shifted;
         }
     }
 }

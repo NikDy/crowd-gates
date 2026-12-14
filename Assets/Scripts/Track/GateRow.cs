@@ -1,8 +1,10 @@
+using System;
 using CrowdGates.Crowds;
 using UnityEngine;
 
 namespace CrowdGates.Track
 {
+    /// <summary>A pair of gates; applies the chosen one when the crowd crosses the row line.</summary>
     public sealed class GateRow : MonoBehaviour
     {
         [SerializeField] private Crowd crowd;
@@ -10,6 +12,9 @@ namespace CrowdGates.Track
         [SerializeField] private Gate rightGate;
 
         private bool isPassed;
+
+        /// <summary>Fires once per row with the chosen gate and its applied effect.</summary>
+        public event Action<Gate, GateEffect> Passed;
 
         private void Update()
         {
@@ -25,6 +30,7 @@ namespace CrowdGates.Track
             crowd.SetCount(chosen.Effect.ApplyTo(crowd.Count));
             chosen.Close(true);
             skipped.Close(false);
+            Passed?.Invoke(chosen, chosen.Effect);
         }
     }
 }

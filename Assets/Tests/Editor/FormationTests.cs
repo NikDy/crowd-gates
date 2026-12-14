@@ -11,7 +11,7 @@ namespace CrowdGates.Tests
         [Test]
         public void FirstSlot_IsCrowdCenter()
         {
-            Assert.AreEqual(Vector3.zero, Crowd.FormationSlot(0, Spacing));
+            Assert.AreEqual(Vector3.zero, CrowdFormation.Slot(0, Spacing));
         }
 
         [Test]
@@ -22,7 +22,7 @@ namespace CrowdGates.Tests
 
             for (var i = 0; i < count; i++)
                 for (var j = i + 1; j < count; j++)
-                    minimumGap = Mathf.Min(minimumGap, Vector3.Distance(Crowd.FormationSlot(i, Spacing), Crowd.FormationSlot(j, Spacing)));
+                    minimumGap = Mathf.Min(minimumGap, Vector3.Distance(CrowdFormation.Slot(i, Spacing), CrowdFormation.Slot(j, Spacing)));
 
             Assert.Greater(minimumGap, Spacing * 0.8f);
         }
@@ -31,10 +31,17 @@ namespace CrowdGates.Tests
         public void Slots_StayInsideRadiusOfWholeCrowd()
         {
             const int count = 100;
-            var radius = Spacing * Mathf.Sqrt(count);
+            var radius = CrowdFormation.Radius(count, Spacing);
 
             for (var i = 0; i < count; i++)
-                Assert.LessOrEqual(Crowd.FormationSlot(i, Spacing).magnitude, radius);
+                Assert.LessOrEqual(CrowdFormation.Slot(i, Spacing).magnitude, radius);
+        }
+
+        [Test]
+        public void Radius_GrowsWithCount()
+        {
+            Assert.Greater(CrowdFormation.Radius(40, Spacing), CrowdFormation.Radius(10, Spacing));
+            Assert.AreEqual(0f, CrowdFormation.Radius(0, Spacing));
         }
     }
 }
